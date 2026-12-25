@@ -1,1 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Real-time city weather and historical climate indicators from around the world.">
+  <title>ClimateScope | Global Climate & Weather</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="ClimateScope home">
+        <span class="brand-mark" aria-hidden="true">◉</span>
+        <span>Climate<span class="brand-light">Scope</span></span>
+      </a>
+      <div class="topbar-note"><span class="status-dot"></span> Global climate intelligence</div>
+    </header>
 
+    <main>
+      <section class="intro">
+        <div class="eyebrow">EARTH, IN REAL TIME</div>
+        <h1>Understand the changing <span>climate.</span></h1>
+        <p>Live local conditions alongside the long-term signals shaping our planet.</p>
+      </section>
+
+      <section class="live-section" aria-labelledby="live-title">
+        <div class="section-heading live-heading">
+          <div>
+            <div class="eyebrow">LIVE CONDITIONS</div>
+            <h2 id="live-title">Weather around you</h2>
+          </div>
+          <span class="live-indicator"><span class="status-dot"></span> LIVE</span>
+        </div>
+        <form id="search-form" class="search-bar">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <label class="sr-only" for="location-query">Search any city, region, or country</label>
+          <input id="location-query" type="search" value="Kanchipuram" placeholder="Search any city, region, or country" autocomplete="off">
+          <button type="submit" id="search-button">Search Live Weather <span aria-hidden="true">→</span></button>
+        </form>
+
+        <article class="weather-card" aria-live="polite">
+          <div class="weather-main">
+            <div class="weather-place">
+              <span class="weather-symbol" aria-hidden="true">☀</span>
+              <div>
+                <h3 id="weather-location">Finding your location…</h3>
+                <p id="weather-region">Connecting to live weather</p>
+              </div>
+            </div>
+            <div class="weather-reading">
+              <span id="weather-temp">--</span><sup>°C</sup>
+              <p id="weather-condition">Loading current conditions</p>
+            </div>
+          </div>
+          <div class="weather-details">
+            <div class="detail-item"><span class="detail-icon">◌</span><div><span class="detail-label">FEELS LIKE</span><strong id="weather-feels">--°C</strong></div></div>
+            <div class="detail-item"><span class="detail-icon">◉</span><div><span class="detail-label">HUMIDITY</span><strong id="weather-humidity">--%</strong></div></div>
+            <div class="detail-item"><span class="detail-icon">↗</span><div><span class="detail-label">WIND SPEED</span><strong id="weather-wind">-- km/h</strong></div></div>
+            <div class="detail-item"><span class="detail-icon">⌖</span><div><span class="detail-label">COORDINATES</span><strong id="weather-coordinates">--, --</strong></div></div>
+          </div>
+          <div class="weather-footer">
+            <span id="weather-country">—</span>
+            <span>Updated <time id="weather-time">—</time></span>
+          </div>
+          <div class="weather-error" id="weather-error" role="status" hidden></div>
+        </article>
+      </section>
+
+      <section class="history-section" aria-labelledby="history-title">
+        <div class="section-heading history-heading">
+          <div>
+            <div class="eyebrow">HISTORICAL OVERVIEW · 1980–2025</div>
+            <h2 id="history-title">Climate signals over time</h2>
+          </div>
+          <div class="select-group">
+            <label for="country-select">REGION</label>
+            <select id="country-select">
+              <option>Global</option><option>India</option><option>USA</option><option>China</option><option>Australia</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <div class="kpi-label">PEAK TEMP ANOMALY <span class="kpi-icon warm">↗</span></div>
+            <div class="kpi-value"><span id="kpi-temp">—</span><small>°C</small></div>
+            <div class="kpi-caption" id="kpi-temp-caption">Highest recorded anomaly</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-label">LATEST CO₂ LEVEL <span class="kpi-icon blue">◉</span></div>
+            <div class="kpi-value"><span id="kpi-co2">—</span><small id="co2-unit">ppm</small></div>
+            <div class="kpi-caption" id="kpi-co2-caption">Change since 1980</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-label">CUMULATIVE SEA RISE <span class="kpi-icon teal">⌁</span></div>
+            <div class="kpi-value"><span id="kpi-sea">—</span><small>mm</small></div>
+            <div class="kpi-caption" id="kpi-sea-caption">Average long-term rate</div>
+          </article>
+        </div>
+
+        <div class="charts-grid">
+          <article class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3 id="chart-title">Temperature Anomaly</h3>
+                <p id="chart-subtitle">Annual temperature anomaly · °C</p>
+              </div>
+              <div class="select-group metric-select">
+                <label for="metric-select">METRIC</label>
+                <select id="metric-select">
+                  <option value="temps">Temperature Anomaly</option>
+                  <option value="co2">CO₂ Level</option>
+                  <option value="sea_level">Sea Level Rise</option>
+                </select>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="climateChart" role="img" aria-label="Historical climate data line chart">Historical climate data chart</canvas>
+              <div id="chart-tooltip" class="chart-tooltip" hidden></div>
+            </div>
+            <div class="chart-legend"><span class="legend-line"></span><span id="legend-label">Temperature anomaly</span></div>
+          </article>
+
+          <article class="chart-card pie-card">
+            <div class="chart-header">
+              <div>
+                <h3>Decade-Wise Contribution Breakdown</h3>
+                <p id="pie-chart-subtitle">Share of temperature anomaly · Global</p>
+              </div>
+            </div>
+            <div class="pie-chart-content">
+              <div class="pie-chart-wrap">
+                <canvas id="climatePieChart" role="img" aria-label="Decade-wise climate contribution breakdown">Decade-wise climate contribution chart</canvas>
+              </div>
+              <div id="pie-chart-legend" class="pie-chart-legend" aria-label="Decade contribution legend"></div>
+            </div>
+          </article>
+        </div>
+
+        <section class="milestones-section" aria-labelledby="milestones-title">
+          <div class="milestones-heading">
+            <div><h3 id="milestones-title">Historical milestones</h3><p>Recorded observations by year</p></div>
+            <span class="milestone-count" id="milestone-count">8 observations</span>
+          </div>
+          <div id="milestone-grid" class="milestone-grid" aria-live="polite"></div>
+        </section>
+        <p class="data-note">Historical dataset provided for analysis. Live weather powered by Open-Meteo.</p>
+      </section>
+    </main>
+    <footer><span>ClimateScope</span><span>Explore the data. See the change.</span></footer>
+  </div>
+</body>
+</html>
